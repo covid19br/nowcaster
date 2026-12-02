@@ -1,4 +1,4 @@
-# nowcaster (development version)
+# nowcaster 1.1.0
 
 ## Bug fixes
 

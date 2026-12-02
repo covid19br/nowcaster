@@ -1,6 +1,6 @@
 Package: nowcaster
 Title: Statistical Models for Notification Delay Correction of Epidemiological Data
-Version: 1.0.1
+Version: 1.1.0
 Authors@R: c(
     person("Rafael", "Lopes", , "rafael.lopes@ulb.be", role = c("aut"), 
     comment = c(ORCID = "0000-0002-9416-6145")),
