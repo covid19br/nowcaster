@@ -77,15 +77,15 @@ slope.estimate.quant <- function(end.week, trajectories, window=3){
     tmp <- stats::lm(Cases ~ Date, data = norm.cases)
 
     ## Confidence Intervals
-    l <- stats::confint(tmp, parm = 'Date', level = .9)
-    q <- stats::confint(tmp, parm = 'Date', level = .5)
+    l <- stats::confint(tmp, parm = 'Date', level = 0.9)
+    q <- stats::confint(tmp, parm = 'Date', level = 0.5)
 
     ## Slope estimate
     slope <- dplyr::case_when(
       l[1] > 0 ~ 1,
-      l[1] < 0 & q[1] >= 0 ~ .5,
+      l[1] < 0 & q[1] >= 0 ~ 0.5,
       q[1] < 0 & q[2] > 0 ~ 0,
-      q[2] <= 0 & l[2] > 0 ~ -.5,
+      q[2] <= 0 & l[2] > 0 ~ -0.5,
       l[2] < 0 ~ -1
     ) |>
       as.numeric()
@@ -98,16 +98,16 @@ slope.estimate.quant <- function(end.week, trajectories, window=3){
     slope <- stats::coefficients(tmp) |>
       dplyr::select(Date) |>
       ## Quantiles calculations
-      dplyr::summarise(LI = stats::quantile(Date, probs=.05, na.rm=TRUE),
-                       Q1 = stats::quantile(Date, probs=.25, na.rm=TRUE),
-                       Q3 = stats::quantile(Date, probs=.75, na.rm=TRUE),
-                       LS = stats::quantile(Date, probs=.95, na.rm=TRUE)) |>
+      dplyr::summarise(LI = stats::quantile(Date, probs=0.05, na.rm=TRUE),
+                       Q1 = stats::quantile(Date, probs=0.25, na.rm=TRUE),
+                       Q3 = stats::quantile(Date, probs=0.75, na.rm=TRUE),
+                       LS = stats::quantile(Date, probs=0.95, na.rm=TRUE)) |>
       dplyr::ungroup() |>
       dplyr::transmute(slope = dplyr::case_when(
         LI > 0 ~ 1,
-        LI < 0 & Q1 >= 0 ~ .5,
+        LI < 0 & Q1 >= 0 ~ 0.5,
         Q1 < 0 & Q3 > 0 ~ 0,
-        Q3 <= 0 & LS > 0 ~ -.5,
+        Q3 <= 0 & LS > 0 ~ -0.5,
         LS < 0 ~ -1
       ) ) |>
       as.numeric()
