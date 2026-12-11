@@ -24,7 +24,7 @@ bibentry(
               person("Theo", "Economou"), person("Marcelo", "Gomes"),
               person("Leo", "Bastos")),
   year    = "2026",
-  note    = "R package version 1.0.1",
+  note    = paste("R package version", meta$Version),
   url     = "https://CRAN.R-project.org/package=nowcaster",
   doi     = "10.32614/CRAN.package.nowcaster"
 )
