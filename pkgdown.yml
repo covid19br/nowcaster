@@ -8,7 +8,7 @@ articles:
   articles/4_forecasting: 4_forecasting.html
   articles/5_inla_vs_mgcv: 5_inla_vs_mgcv.html
   nowcaster: nowcaster.html
-last_built: 2026-11-24T13:52Z
+last_built: 2026-12-11T14:40Z
 urls:
   reference: https://covid19br.github.io/nowcaster/reference
   article: https://covid19br.github.io/nowcaster/articles

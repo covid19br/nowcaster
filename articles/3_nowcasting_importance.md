@@ -79,7 +79,7 @@ curve by epiweek.
 nowcasting_bh_no_age <- nowcasting_inla(dataset = srag_now, 
                                         date_onset = DT_SIN_PRI, 
                                         date_report = DT_DIGITA, 
-                                        data.by.week = T)
+                                        data.by.week = TRUE)
 head(nowcasting_bh_no_age$data)
 ```
 
@@ -98,7 +98,7 @@ head(nowcasting_bh_no_age$data)
 nowcasting_bh_no_age_mgcv <- nowcasting_mgcv(dataset = srag_now, 
                                         date_onset = DT_SIN_PRI, 
                                         date_report = DT_DIGITA, 
-                                        data.by.week = T)
+                                        data.by.week = TRUE)
 head(nowcasting_bh_no_age_mgcv$data)
 ```
 
@@ -184,7 +184,7 @@ library(ggplot2)
 dados_by_week <- nowcasting_bh_no_age$data |> 
   dplyr::group_by(dt_event) |> 
   dplyr::reframe(
-    observed = sum(Y, na.rm = T)
+    observed = sum(Y, na.rm = TRUE)
   )
 
 nowcasting_bh_no_age$total |> 
@@ -195,7 +195,7 @@ nowcasting_bh_no_age$total |>
                 col = 'Observed'))+
   geom_ribbon(aes(ymin = LI, ymax = LS), colour = NA, 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line()+
   theme_bw()+
   theme(legend.position = "bottom", 
@@ -218,7 +218,7 @@ library(ggplot2)
 dados_by_week <- nowcasting_bh_no_age_mgcv$data |> 
   dplyr::group_by(dt_event) |> 
   dplyr::reframe(
-    observed = sum(Y, na.rm = T)
+    observed = sum(Y, na.rm = TRUE)
   )
 
 nowcasting_bh_no_age_mgcv$total |> 
@@ -229,7 +229,7 @@ nowcasting_bh_no_age_mgcv$total |>
                 col = 'Observed'))+
   geom_ribbon(aes(ymin = LI, ymax = LS), colour = NA, 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line()+
   theme_bw()+
   theme(legend.position = "bottom", 
@@ -263,7 +263,7 @@ nowcasting_bh_no_age$total %>%
             aes(x = dt_event, y = observed, col = 'Observed'))+
   geom_ribbon(aes(ymin = LI, ymax = LS), colour = NA, 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line()+
   geom_line( data = sragBH %>%
                filter(DT_SIN_PRI <= "2020-07-04") %>% 
@@ -296,7 +296,7 @@ nowcasting_bh_no_age_mgcv$total %>%
             aes(x = dt_event, y = observed, col = 'Observed'))+
   geom_ribbon(aes(ymin = LI, ymax = LS), colour = NA, 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line()+
   geom_line( data = sragBH %>%
                filter(DT_SIN_PRI <= "2020-07-04") %>% 

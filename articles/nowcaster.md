@@ -58,26 +58,26 @@ Use the tabs to see the same analysis with
 nowcasting_bh_no_age <- nowcasting_inla(dataset = sragBH, 
                                         date_onset = "DT_SIN_PRI", 
                                         date_report = "DT_DIGITA", 
-                                        data.by.week = T)
+                                        data.by.week = TRUE)
 head(nowcasting_bh_no_age$total)
 ```
 
     #> # A tibble: 6 × 7
     #>    Time dt_event   Median    LI    LS   LIb   LSb
     #>   <int> <date>      <dbl> <dbl> <dbl> <dbl> <dbl>
-    #> 1    17 2021-12-19    625   621  632    623  627 
-    #> 2    18 2021-12-26    695   687  707.   692  699 
-    #> 3    19 2022-01-02    812   800  829.   807  817 
-    #> 4    20 2022-01-09    887   873  908    881  893 
-    #> 5    21 2022-01-16    818   799  844.   811  827 
-    #> 6    22 2022-01-23    631   610  658.   623  639.
+    #> 1    17 2021-12-19    625  621   633    623   627
+    #> 2    18 2021-12-26    695  687   708.   692   698
+    #> 3    19 2022-01-02    812  801   831    807   817
+    #> 4    20 2022-01-09    886  872   907    880   893
+    #> 5    21 2022-01-16    818  800   845.   811   827
+    #> 6    22 2022-01-23    631  610.  658    623   641
 
 ``` r
 
 nowcasting_bh_no_age_mgcv <- nowcasting_mgcv(dataset = sragBH, 
                                         date_onset = "DT_SIN_PRI", 
                                         date_report = "DT_DIGITA", 
-                                        data.by.week = T)
+                                        data.by.week = TRUE)
 head(nowcasting_bh_no_age_mgcv$total)
 ```
 
@@ -85,11 +85,11 @@ head(nowcasting_bh_no_age_mgcv$total)
     #>    Time dt_event   Median    LI    LS   LIb   LSb
     #>   <int> <date>      <dbl> <dbl> <dbl> <dbl> <dbl>
     #> 1    17 2021-12-19    625   621   633   623   627
-    #> 2    18 2021-12-26    695   687   708   691   698
-    #> 3    19 2022-01-02    812   801   829   807   817
-    #> 4    20 2022-01-09    888   872   909   881   894
-    #> 5    21 2022-01-16    818   798   844   810   826
-    #> 6    22 2022-01-23    630   608   659   622   639
+    #> 2    18 2021-12-26    694   687   705   691   698
+    #> 3    19 2022-01-02    811   800   829   807   817
+    #> 4    20 2022-01-09    886   871   909   880   894
+    #> 5    21 2022-01-16    817   799   842   811   825
+    #> 6    22 2022-01-23    631   609   662   622   639
 
 ### The observed epidemic curve
 
@@ -115,7 +115,7 @@ library(dplyr)
 dados_by_week <- nowcasting_bh_no_age$data |> 
   dplyr::group_by(dt_event) |> 
   dplyr::reframe(
-    observed = sum(Y, na.rm = T)
+    observed = sum(Y, na.rm = TRUE)
   ) |>
   dplyr::filter(dt_event >= max(dt_event)-270)
 
@@ -147,7 +147,7 @@ library(dplyr)
 dados_by_week_mgcv <- nowcasting_bh_no_age_mgcv$data |> 
   dplyr::group_by(dt_event) |> 
   dplyr::reframe(
-    observed = sum(Y, na.rm = T)
+    observed = sum(Y, na.rm = TRUE)
   ) |>
   dplyr::filter(dt_event >= max(dt_event)-270)
 
@@ -191,7 +191,7 @@ nowcasting_bh_no_age$total |>
                 col = 'Observed'))+
   geom_ribbon(aes(ymin = LI, ymax = LS), colour = NA, 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line()+
   theme_bw()+
   theme(legend.position = "bottom", 
@@ -217,7 +217,7 @@ nowcasting_bh_no_age_mgcv$total |>
                 col = 'Observed'))+
   geom_ribbon(aes(ymin = LI, ymax = LS), colour = NA, 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line()+
   theme_bw()+
   theme(legend.position = "bottom", 

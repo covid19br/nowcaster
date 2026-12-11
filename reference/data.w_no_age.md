@@ -27,7 +27,7 @@ data.w_no_age(
 
 - trim.data:
 
-  How much to trim of the data?
+  Number of most recent weeks to trim out of the data. Default is 0.
 
 - date_onset:
 
@@ -52,7 +52,7 @@ data.w_no_age(
 
 - silent:
 
-  DEPRECATED to be removed.
+  If TRUE, no message about trimming.
 
 ## Value
 

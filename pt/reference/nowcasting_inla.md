@@ -96,7 +96,9 @@ nowcasting_inla(
 
 - silent:
 
-  Deprecated. Should the warnings be turned off? The default is FALSE.
+  If `TRUE`, the function prints no messages. By default (`FALSE`) it
+  reports the age classes used and how many weeks were trimmed, when it
+  trims data.
 
 - K:
 

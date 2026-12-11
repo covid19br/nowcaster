@@ -11,7 +11,7 @@ be used.
 data.w(
   dataset,
   trim.data,
-  bins_age = c("SI-PNI", "10 years", "5 years", bins_age),
+  bins_age = "SI-PNI",
   date_onset,
   date_report,
   age_col,
@@ -29,11 +29,12 @@ data.w(
 
 - trim.data:
 
-  How much to trim of the data?
+  Number of most recent weeks to trim out of the data. Default is 0.
 
 - bins_age:
 
-  Bins of age to cu the data, parsing from nowcasting_inla
+  Age classes: "SI-PNI", "10 years", "5 years" or a numeric vector of
+  breaks (classes closed on the left). Default is "SI-PNI".
 
 - date_onset:
 
@@ -62,7 +63,7 @@ data.w(
 
 - silent:
 
-  Deprecated. To be removed.
+  If TRUE, no messages about trimming and age classes.
 
 ## Valor
 

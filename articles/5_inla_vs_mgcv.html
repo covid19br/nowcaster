@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nowcaster</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,8 +74,6 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>nowcasting_inla() or nowcasting_mgcv()</h1>
-                        <h4 data-toc-skip class="author">Rafael Lopes
-&amp; Leonardo Bastos</h4>
             
       
       <small class="dont-index">Source: <a href="https://github.com/covid19br/nowcaster/blob/main/vignettes/articles/5_inla_vs_mgcv.Rmd" class="external-link"><code>vignettes/articles/5_inla_vs_mgcv.Rmd</code></a></small>
@@ -194,12 +192,12 @@ them</strong>. Choosing a tab switches all the examples on the page.</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 7</span></span></span>
 <span><span class="co">#&gt;    Time dt_event   Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19    625   621  633    623   627</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    18 2021-12-26    695   687  708    692   698</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    19 2022-01-02    812   800  829    807   817</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    20 2022-01-09    887   871  908    881   893</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    21 2022-01-16    818   799  846.   811   826</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    22 2022-01-23    629   610  660    621   639</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19    625   621   632   623   627</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    18 2021-12-26    695   687   707   692   698</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    19 2022-01-02    812   800   829   807   817</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    20 2022-01-09    886   871   908   881   892</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    21 2022-01-16    818   799   841   811   826</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    22 2022-01-23    630   610   657   623   639</span></span></code></pre>
 </div>
 <div class="tab-pane" id="mgcv" role="tabpanel" aria-labelledby="mgcv-tab">
 
@@ -213,11 +211,11 @@ them</strong>. Choosing a tab switches all the examples on the page.</p>
 <span><span class="co">#&gt;    Time dt_event   Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19    625   621   633   623   627</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    18 2021-12-26    695   687   707   692   698</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    18 2021-12-26    694   687   707   691   698</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    19 2022-01-02    812   800   830   807   817</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    20 2022-01-09    887   871   910   881   894</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    21 2022-01-16    817   800   845   811   826</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    22 2022-01-23    631   609   659   623   640</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    20 2022-01-09    887   872   910   880   894</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    21 2022-01-16    818   798   845   810   826</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    22 2022-01-23    630   608   658   622   639</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -288,12 +286,12 @@ per age class (<code>method.group.gam = "by"</code>).</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 9</span></span></span>
 <span><span class="co">#&gt;    Time dt_event   fx_etaria fx_etaria.num Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19 1                     1    123   122   126   122   123</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    17 2021-12-19 2                     2     15    15    16    15    15</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    17 2021-12-19 3                     3     20    20    22    20    20</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    17 2021-12-19 4                     4     30    30    31    30    30</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    17 2021-12-19 5                     5     29    29    31    29    30</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    17 2021-12-19 6                     6     68    68    70    68    69</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19 0-9                   1    123   122   126   122   123</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    17 2021-12-19 10-19                 2     15    15    16    15    15</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    17 2021-12-19 20-29                 3     20    20    22    20    20</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    17 2021-12-19 30-39                 4     30    30    31    30    30</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    17 2021-12-19 40-49                 5     29    29    31    29    30</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    17 2021-12-19 50-59                 6     68    68    70    68    69</span></span></code></pre>
 </div>
 <div class="tab-pane" id="mgcv-2" role="tabpanel" aria-labelledby="mgcv-2-tab">
 
@@ -307,12 +305,12 @@ per age class (<code>method.group.gam = "by"</code>).</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 9</span></span></span>
 <span><span class="co">#&gt;    Time dt_event   fx_etaria fx_etaria.num Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19 1                     1    123   122   126   122   124</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    17 2021-12-19 2                     2     15    15    17    15    15</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    17 2021-12-19 3                     3     20    20    22    20    20</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    17 2021-12-19 4                     4     30    30    31    30    30</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    17 2021-12-19 5                     5     29    29    31    29    30</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    17 2021-12-19 6                     6     68    68    70    68    69</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19 0-9                   1    123   122   126   122   124</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    17 2021-12-19 10-19                 2     15    15    17    15    15</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    17 2021-12-19 20-29                 3     20    20    22    20    20</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    17 2021-12-19 30-39                 4     30    30    31    30    30</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    17 2021-12-19 40-49                 5     29    29    32    29    30</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    17 2021-12-19 50-59                 6     68    68    70    68    69</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -347,9 +345,9 @@ forecast one week ahead.</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 7</span></span></span>
 <span><span class="co">#&gt;    Time dt_event   Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    25 2020-06-14  <span style="text-decoration: underline;">1</span>086.  793  <span style="text-decoration: underline;">1</span>595.  964. <span style="text-decoration: underline;">1</span>252.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    26 2020-06-21  <span style="text-decoration: underline;">1</span>153   564. <span style="text-decoration: underline;">2</span>435.  905  <span style="text-decoration: underline;">1</span>484.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    27 2020-06-28  <span style="text-decoration: underline;">1</span>364.  358. <span style="text-decoration: underline;">4</span>927.  894. <span style="text-decoration: underline;">2</span>140.</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    25 2020-06-14  <span style="text-decoration: underline;">1</span>080.  772  <span style="text-decoration: underline;">1</span>610.  962. <span style="text-decoration: underline;">1</span>239.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    26 2020-06-21  <span style="text-decoration: underline;">1</span>146.  551  <span style="text-decoration: underline;">2</span>528.  907. <span style="text-decoration: underline;">1</span>532 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    27 2020-06-28  <span style="text-decoration: underline;">1</span>350.  355. <span style="text-decoration: underline;">4</span>969.  901. <span style="text-decoration: underline;">2</span>126.</span></span></code></pre>
 </div>
 <div class="tab-pane" id="mgcv-3" role="tabpanel" aria-labelledby="mgcv-3-tab">
 
@@ -362,9 +360,9 @@ forecast one week ahead.</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 7</span></span></span>
 <span><span class="co">#&gt;    Time dt_event   Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    25 2020-06-14  <span style="text-decoration: underline;">1</span>110.  790  <span style="text-decoration: underline;">1</span>677   982. <span style="text-decoration: underline;">1</span>262 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    26 2020-06-21  <span style="text-decoration: underline;">1</span>102.  515. <span style="text-decoration: underline;">2</span>345.  852. <span style="text-decoration: underline;">1</span>408.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    27 2020-06-28  <span style="text-decoration: underline;">1</span>232.  355. <span style="text-decoration: underline;">3</span>421.  825. <span style="text-decoration: underline;">1</span>774.</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    25 2020-06-14  <span style="text-decoration: underline;">1</span>110.  804. <span style="text-decoration: underline;">1</span>676.  988  <span style="text-decoration: underline;">1</span>265.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    26 2020-06-21  <span style="text-decoration: underline;">1</span>110.  537. <span style="text-decoration: underline;">2</span>493.  864. <span style="text-decoration: underline;">1</span>390.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    27 2020-06-28  <span style="text-decoration: underline;">1</span>238   409. <span style="text-decoration: underline;">3</span>834.  858. <span style="text-decoration: underline;">1</span>753.</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -410,14 +408,14 @@ was eventually observed, shows how close they are.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># Groups:   model [2]</span></span></span>
 <span><span class="co">#&gt;   model             dt_event   Median    LI    LS width_95</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> nowcasting_inla() 2020-06-07   879   724. <span style="text-decoration: underline;">1</span>130.     406.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> nowcasting_inla() 2020-06-14  <span style="text-decoration: underline;">1</span>086.  793  <span style="text-decoration: underline;">1</span>595.     802.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> nowcasting_inla() 2020-06-21  <span style="text-decoration: underline;">1</span>153   564. <span style="text-decoration: underline;">2</span>435.    <span style="text-decoration: underline;">1</span>871.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> nowcasting_inla() 2020-06-28  <span style="text-decoration: underline;">1</span>364.  358. <span style="text-decoration: underline;">4</span>927.    <span style="text-decoration: underline;">4</span>569.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> nowcasting_mgcv() 2020-06-07   875   737. <span style="text-decoration: underline;">1</span>115.     378.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> nowcasting_mgcv() 2020-06-14  <span style="text-decoration: underline;">1</span>110.  790  <span style="text-decoration: underline;">1</span>677      887 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> nowcasting_mgcv() 2020-06-21  <span style="text-decoration: underline;">1</span>102.  515. <span style="text-decoration: underline;">2</span>345.    <span style="text-decoration: underline;">1</span>830.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> nowcasting_mgcv() 2020-06-28  <span style="text-decoration: underline;">1</span>232.  355. <span style="text-decoration: underline;">3</span>421.    <span style="text-decoration: underline;">3</span>066.</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> nowcasting_inla() 2020-06-07   874.  728. <span style="text-decoration: underline;">1</span>130.     402.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> nowcasting_inla() 2020-06-14  <span style="text-decoration: underline;">1</span>080.  772  <span style="text-decoration: underline;">1</span>610.     838.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> nowcasting_inla() 2020-06-21  <span style="text-decoration: underline;">1</span>146.  551  <span style="text-decoration: underline;">2</span>528.    <span style="text-decoration: underline;">1</span>977.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> nowcasting_inla() 2020-06-28  <span style="text-decoration: underline;">1</span>350.  355. <span style="text-decoration: underline;">4</span>969.    <span style="text-decoration: underline;">4</span>614.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> nowcasting_mgcv() 2020-06-07   885   734  <span style="text-decoration: underline;">1</span>124      390 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> nowcasting_mgcv() 2020-06-14  <span style="text-decoration: underline;">1</span>110.  804. <span style="text-decoration: underline;">1</span>676.     872.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> nowcasting_mgcv() 2020-06-21  <span style="text-decoration: underline;">1</span>110.  537. <span style="text-decoration: underline;">2</span>493.    <span style="text-decoration: underline;">1</span>956.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> nowcasting_mgcv() 2020-06-28  <span style="text-decoration: underline;">1</span>238   409. <span style="text-decoration: underline;">3</span>834.    <span style="text-decoration: underline;">3</span>425.</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="which-one-to-use">Which one to use<a class="anchor" aria-label="anchor" href="#which-one-to-use"></a>

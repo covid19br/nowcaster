@@ -25,6 +25,7 @@ nowcasting_mgcv(
   method.group.gam = "fs",
   K = 0,
   trajectories = FALSE,
+  fit = c("gam", "bam", "bam_discrete"),
   ...
 )
 ```
@@ -91,7 +92,9 @@ nowcasting_mgcv(
 
 - silent:
 
-  Deprecated. Should the warnings be turned off? The default is FALSE.
+  If `TRUE`, the function prints no messages. By default (`FALSE`) it
+  reports the age classes used and how many weeks were trimmed, when it
+  trims data.
 
 - method.group.gam:
 
@@ -106,6 +109,27 @@ nowcasting_mgcv(
 - trajectories:
 
   Returns the predictive trajectories. The default is FALSE.
+
+- fit:
+
+  How the negative binomial GAM is fitted:
+
+  - `"gam"` (default):
+    [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html), the original
+    fit.
+
+  - `"bam"`: [`mgcv::bam()`](https://rdrr.io/pkg/mgcv/man/bam.html) with
+    `method = "fREML"`, a faster fit for large data. On the
+    age-structured model it was about 7 times faster than `"gam"` on the
+    example data, with nowcasts within about 1%.
+
+  - `"bam_discrete"`:
+    [`mgcv::bam()`](https://rdrr.io/pkg/mgcv/man/bam.html) with
+    `discrete = TRUE`, which discretises the covariates. It was over 40
+    times faster than `"gam"` on the age-structured model. With
+    `method.group.gam = "by"` the nowcasts matched `"gam"` closely; with
+    `"fs"` the estimates for the most recent weeks were up to about 8%
+    lower on the example data.
 
 - ...:
 
@@ -135,9 +159,6 @@ data(sragBH)
 output <- nowcasting_mgcv(dataset = sragBH,
                           date_onset = DT_SIN_PRI,
                           date_report = DT_DIGITA)
-#> Warning: Using default, trimming out 0 days of data
-#> Joining with `by = join_by(date_onset)`
-#> Joining with `by = join_by(date_onset, delay, Time)`
 head(output$total)
 #> # A tibble: 6 × 7
 #>    Time dt_event   Median    LI    LS   LIb   LSb

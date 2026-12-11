@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nowcaster</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Versão lançada">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Versão lançada">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Alternar de navegação">
@@ -253,29 +253,78 @@ classe.</li>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 9</span></span></span>
 <span><span class="co">#&gt;    Time dt_event   fx_etaria fx_etaria.num Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19 1                     1    123   122   126   122   124</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    17 2021-12-19 2                     2     15    15    17    15    15</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    17 2021-12-19 3                     3     20    20    22    20    20</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    17 2021-12-19 4                     4     30    30    31    30    30</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    17 2021-12-19 5                     5     29    29    31    29    30</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    17 2021-12-19 6                     6     68    68    70    68    68</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    17 2021-12-19 0-9                   1    123   122   126   122   124</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    17 2021-12-19 10-19                 2     15    15    17    15    15</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    17 2021-12-19 20-29                 3     20    20    22    20    20</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    17 2021-12-19 30-39                 4     30    30    31    30    30</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>    17 2021-12-19 40-49                 5     29    29    31    29    30</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>    17 2021-12-19 50-59                 6     68    68    70    68    68</span></span></code></pre>
 <p>O elemento <code>age</code> traz a estimativa para cada classe
 etária, enquanto <code>total</code> soma as trajetórias sobre as classes
-etárias. As classes são numeradas em ordem crescente de idade; com
-<code>bins_age = "10 years"</code>, a classe 1 é de 0 a 9 anos e a
-classe 10 é de 90 anos ou mais:</p>
+etárias. A coluna <code>fx_etaria</code> traz a classe etária (aqui de
+“0-9” a “90+”) e <code>fx_etaria.num</code> o seu número, em ordem
+crescente de idade:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">age_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">80</span>, <span class="fl">10</span><span class="op">)</span>, <span class="st">"-"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">9</span>, <span class="fl">89</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span>, <span class="st">"90+"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">now_age</span><span class="op">$</span><span class="va">age</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age_class <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">age_labels</span><span class="op">[</span><span class="va">fx_etaria.num</span><span class="op">]</span>, levels <span class="op">=</span> <span class="va">age_labels</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<code class="sourceCode R"><span><span class="va">now_age</span><span class="op">$</span><span class="va">age</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">dt_event</span>, y <span class="op">=</span> <span class="va">Median</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">LI</span>, ymax <span class="op">=</span> <span class="va">LS</span><span class="op">)</span>, fill <span class="op">=</span> <span class="st">"grey70"</span>, alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">age_class</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">fx_etaria</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Semana de início dos sintomas"</span>, y <span class="op">=</span> <span class="st">"Número de casos"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="2_nowcasting_mgcv_files/figure-html/age-plot-1.png" class="r-plt" alt="" width="672"></p>
+</div>
+<div class="section level2">
+<h2 id="ajustes-mais-rápidos-com-bam">Ajustes mais rápidos com <code>bam()</code><a class="anchor" aria-label="anchor" href="#ajustes-mais-r%C3%A1pidos-com-bam"></a>
+</h2>
+<p>O modelo estruturado tem muito mais termos suaves, e a
+<code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam()</a></code> pode levar quase um minuto com estes dados. O
+argumento <code>fit</code> escolhe como o modelo é ajustado:</p>
+<ul>
+<li>
+<code>"gam"</code> (padrão): <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam()</a></code>, como
+acima.</li>
+<li>
+<code>"bam"</code>: <code><a href="https://rdrr.io/pkg/mgcv/man/bam.html" class="external-link">mgcv::bam()</a></code>, feita para grandes
+conjuntos de dados. Foi cerca de 7 vezes mais rápida aqui, com nowcasts
+a cerca de 1% dos de <code>"gam"</code>.</li>
+<li>
+<code>"bam_discrete"</code>:
+<code>mgcv::bam(discrete = TRUE)</code>, que também discretiza as
+covariáveis. Foi mais de 40 vezes mais rápida, mas com a suavização por
+fator (<code>method.group.gam = "fs"</code>) as estimativas das semanas
+mais recentes ficaram até cerca de 8% abaixo das de <code>"gam"</code>,
+ainda dentro dos seus intervalos de 95%.</li>
+</ul>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">now_age_bam</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">sragBH</span>,</span>
+<span>                               date_onset <span class="op">=</span> <span class="va">DT_SIN_PRI</span>,</span>
+<span>                               date_report <span class="op">=</span> <span class="va">DT_DIGITA</span>,</span>
+<span>                               age_col <span class="op">=</span> <span class="va">Idade</span>,</span>
+<span>                               bins_age <span class="op">=</span> <span class="st">"10 years"</span>,</span>
+<span>                               fit <span class="op">=</span> <span class="st">"bam"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">now_age_bam_discrete</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">sragBH</span>,</span>
+<span>                                        date_onset <span class="op">=</span> <span class="va">DT_SIN_PRI</span>,</span>
+<span>                                        date_report <span class="op">=</span> <span class="va">DT_DIGITA</span>,</span>
+<span>                                        age_col <span class="op">=</span> <span class="va">Idade</span>,</span>
+<span>                                        bins_age <span class="op">=</span> <span class="st">"10 years"</span>,</span>
+<span>                                        fit <span class="op">=</span> <span class="st">"bam_discrete"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>dt_event <span class="op">=</span> <span class="va">now_age</span><span class="op">$</span><span class="va">total</span><span class="op">$</span><span class="va">dt_event</span>,</span>
+<span>       gam <span class="op">=</span> <span class="va">now_age</span><span class="op">$</span><span class="va">total</span><span class="op">$</span><span class="va">Median</span>,</span>
+<span>       bam <span class="op">=</span> <span class="va">now_age_bam</span><span class="op">$</span><span class="va">total</span><span class="op">$</span><span class="va">Median</span>,</span>
+<span>       bam_discrete <span class="op">=</span> <span class="va">now_age_bam_discrete</span><span class="op">$</span><span class="va">total</span><span class="op">$</span><span class="va">Median</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 4</span></span></span>
+<span><span class="co">#&gt;   dt_event     gam   bam bam_discrete</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2022-03-06   343   343          341</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2022-03-13   313   313          307</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2022-03-20   302   303          289</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2022-03-27   264   265          241</span></span></code></pre>
+<p>Os três ajustes concordam nas semanas anteriores e diferem mais nas
+últimas, onde o nowcasting depende mais do modelo.</p>
 </div>
 <div class="section level2">
 <h2 id="previsão">Previsão<a class="anchor" aria-label="anchor" href="#previs%C3%A3o"></a>
@@ -286,7 +335,7 @@ triângulo de atraso, e o modelo passa a prever também casos que ainda
 não começaram. Aqui cortamos os dados em 4 de julho de 2020, como se
 estivéssemos fazendo o nowcasting nessa data, e prevemos duas semanas à
 frente:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">srag_2020</span> <span class="op">&lt;-</span> <span class="va">sragBH</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">DT_DIGITA</span> <span class="op">&lt;=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2020-07-04"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -298,13 +347,13 @@ frente:</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 7</span></span></span>
 <span><span class="co">#&gt;    Time dt_event   Median    LI    LS   LIb   LSb</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    25 2020-06-14  <span style="text-decoration: underline;">1</span>104.  788. <span style="text-decoration: underline;">1</span>602.  988. <span style="text-decoration: underline;">1</span>247 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    26 2020-06-21  <span style="text-decoration: underline;">1</span>096.  562. <span style="text-decoration: underline;">2</span>256   856  <span style="text-decoration: underline;">1</span>404.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    27 2020-06-28  <span style="text-decoration: underline;">1</span>194.  418. <span style="text-decoration: underline;">3</span>350.  839  <span style="text-decoration: underline;">1</span>743.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    28 2020-07-05  <span style="text-decoration: underline;">1</span>293   314. <span style="text-decoration: underline;">5</span>517.  774. <span style="text-decoration: underline;">2</span>148</span></span></code></pre>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    25 2020-06-14  <span style="text-decoration: underline;">1</span>114   802. <span style="text-decoration: underline;">1</span>609.  980. <span style="text-decoration: underline;">1</span>257.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>    26 2020-06-21  <span style="text-decoration: underline;">1</span>100.  520  <span style="text-decoration: underline;">2</span>270.  852. <span style="text-decoration: underline;">1</span>422.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>    27 2020-06-28  <span style="text-decoration: underline;">1</span>200.  401. <span style="text-decoration: underline;">3</span>559.  814. <span style="text-decoration: underline;">1</span>777.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>    28 2020-07-05  <span style="text-decoration: underline;">1</span>317   331. <span style="text-decoration: underline;">5</span>485.  791. <span style="text-decoration: underline;">2</span>152</span></span></code></pre>
 <p>Como o conjunto de dados contém todos os casos notificados até 2022,
 podemos comparar a estimativa com o que foi observado depois:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">eventually_observed</span> <span class="op">&lt;-</span> <span class="va">sragBH</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>dt_event <span class="op">=</span> <span class="va">DT_SIN_PRI</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">DT_SIN_PRI</span>, <span class="st">"%w"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">dt_event</span>, name <span class="op">=</span> <span class="st">"observed"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -343,23 +392,22 @@ exemplo para classificar a tendência da curva nas últimas semanas com
 está crescendo, <code>0.5</code> se provavelmente crescendo,
 <code>0</code> se estável ou incerta, <code>-0.5</code> se provavelmente
 caindo e <code>-1</code> se caindo:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">now_traj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="va">srag_2020</span>,</span>
 <span>                            date_onset <span class="op">=</span> <span class="va">DT_SIN_PRI</span>,</span>
 <span>                            date_report <span class="op">=</span> <span class="va">DT_DIGITA</span>,</span>
 <span>                            trajectories <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">now_traj</span><span class="op">$</span><span class="va">trajectories</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># Groups:   Time, dt_event [6]</span></span></span>
 <span><span class="co">#&gt;   sample  Time dt_event       Y</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 1         12 2020-03-15   349</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 1         12 2020-03-15   340</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 1         13 2020-03-22   351</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 1         14 2020-03-29   298</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 1         15 2020-04-05   267</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 1         16 2020-04-12   278</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 1         17 2020-04-19   303</span></span></code></pre>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 1         14 2020-03-29   297</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 1         15 2020-04-05   254</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 1         16 2020-04-12   277</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 1         17 2020-04-19   295</span></span></code></pre>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/slope.estimate.quant.html">slope.estimate.quant</a></span><span class="op">(</span>trajectories <span class="op">=</span> <span class="va">now_traj</span><span class="op">$</span><span class="va">trajectories</span>, window <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; [1] 0</span></span></code></pre>
 </div>

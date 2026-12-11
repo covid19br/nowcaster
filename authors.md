@@ -44,13 +44,13 @@ Lopes R, Portella T, Economou T, Gomes M, Bastos L (2026). *nowcaster:
 Statistical Models for Notification Delay Correction of Epidemiological
 Data*.
 [doi:10.32614/CRAN.package.nowcaster](https://doi.org/10.32614/CRAN.package.nowcaster).
-R package version 1.0.1, <https://CRAN.R-project.org/package=nowcaster>.
+R package version 1.1.0, <https://CRAN.R-project.org/package=nowcaster>.
 
     @Manual{,
       title = {nowcaster: Statistical Models for Notification Delay Correction of Epidemiological Data},
       author = {Rafael Lopes and Tatiana Portella and Theo Economou and Marcelo Gomes and Leo Bastos},
       year = {2026},
-      note = {R package version 1.0.1},
+      note = {R package version 1.1.0},
       url = {https://CRAN.R-project.org/package=nowcaster},
       doi = {10.32614/CRAN.package.nowcaster},
     }

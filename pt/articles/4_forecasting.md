@@ -96,7 +96,7 @@ numa chamada normal de nowcasting:
 nowcasting_bh_no_age <- nowcasting_inla(dataset = srag_now, 
                                         date_onset = DT_SIN_PRI, 
                                         date_report = DT_DIGITA, 
-                                        data.by.week = T, 
+                                        data.by.week = TRUE, 
                                         K = 1)
 head(nowcasting_bh_no_age$data)
 ```
@@ -116,7 +116,7 @@ head(nowcasting_bh_no_age$data)
 nowcasting_bh_no_age_mgcv <- nowcasting_mgcv(dataset = srag_now, 
                                         date_onset = DT_SIN_PRI, 
                                         date_report = DT_DIGITA, 
-                                        data.by.week = T, 
+                                        data.by.week = TRUE, 
                                         K = 1)
 head(nowcasting_bh_no_age_mgcv$data)
 ```
@@ -166,13 +166,13 @@ nowcasting_estimate |>
   geom_line()+
   geom_ribbon(aes(ymin = LI, ymax = LS, col = "Nowcasting", fill = "Nowcasting"), 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = forecasting_estimate, 
             aes(x = dt_event, y = Median, col = "Forecasting"))+
   geom_ribbon(data = forecasting_estimate, 
               aes(ymin = LI, ymax = LS, col = "Forecasting", fill = "Forecasting"), 
               alpha = 0.2,
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = data_by_week, 
             aes(date_onset, y = n, col = 'Observed'))+
   geom_line(data = data_one_year_after, 
@@ -219,13 +219,13 @@ nowcasting_estimate |>
   geom_line()+
   geom_ribbon(aes(ymin = LI, ymax = LS, col = "Nowcasting", fill = "Nowcasting"), 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = forecasting_estimate, 
             aes(x = dt_event, y = Median, col = "Forecasting"))+
   geom_ribbon(data = forecasting_estimate, 
               aes(ymin = LI, ymax = LS, col = "Forecasting", fill = "Forecasting"), 
               alpha = 0.2,
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = data_by_week, 
             aes(date_onset, y = n, col = 'Observed'))+
   geom_line(data = data_one_year_after, 
@@ -269,7 +269,7 @@ pode reduzir a abertura do intervalo.
 nowcasting_bh_age <- nowcasting_inla(dataset = srag_now, 
                                      date_onset = DT_SIN_PRI, 
                                      date_report = DT_DIGITA, 
-                                     data.by.week = T,
+                                     data.by.week = TRUE,
                                      K = 1,
                                      age_col = Idade)
 head(nowcasting_bh_age$data)
@@ -278,19 +278,19 @@ head(nowcasting_bh_age$data)
     #> # A tibble: 6 × 5
     #>   dt_event   delay fx_etaria     Y  Time
     #>   <date>     <dbl> <fct>     <dbl> <int>
-    #> 1 2019-12-29     0 1             0     1
-    #> 2 2019-12-29     0 2             0     1
-    #> 3 2019-12-29     0 3             0     1
-    #> 4 2019-12-29     0 4             0     1
-    #> 5 2019-12-29     0 5             0     1
-    #> 6 2019-12-29     0 6             0     1
+    #> 1 2019-12-29     0 0-4           0     1
+    #> 2 2019-12-29     0 5-11          0     1
+    #> 3 2019-12-29     0 12-17         0     1
+    #> 4 2019-12-29     0 18-29         0     1
+    #> 5 2019-12-29     0 30-39         0     1
+    #> 6 2019-12-29     0 40-49         0     1
 
 ``` r
 
 nowcasting_bh_age_mgcv <- nowcasting_mgcv(dataset = srag_now, 
                                      date_onset = DT_SIN_PRI, 
                                      date_report = DT_DIGITA, 
-                                     data.by.week = T,
+                                     data.by.week = TRUE,
                                      K = 1,
                                      age_col = Idade)
 head(nowcasting_bh_age_mgcv$data)
@@ -299,12 +299,12 @@ head(nowcasting_bh_age_mgcv$data)
     #> # A tibble: 6 × 5
     #>   dt_event   delay fx_etaria     Y  Time
     #>   <date>     <dbl> <fct>     <dbl> <int>
-    #> 1 2019-12-29     0 1             0     1
-    #> 2 2019-12-29     0 2             0     1
-    #> 3 2019-12-29     0 3             0     1
-    #> 4 2019-12-29     0 4             0     1
-    #> 5 2019-12-29     0 5             0     1
-    #> 6 2019-12-29     0 6             0     1
+    #> 1 2019-12-29     0 0-4           0     1
+    #> 2 2019-12-29     0 5-11          0     1
+    #> 3 2019-12-29     0 12-17         0     1
+    #> 4 2019-12-29     0 18-29         0     1
+    #> 5 2019-12-29     0 30-39         0     1
+    #> 6 2019-12-29     0 40-49         0     1
 
 ### Conferindo a previsão por idade
 
@@ -328,13 +328,13 @@ nowcasting_estimate |>
   geom_line()+
   geom_ribbon(aes(ymin = LI, ymax = LS, col = "Nowcasting", fill = "Nowcasting"), 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = forecasting_estimate, 
             aes(x = dt_event, y = Median, col = "Forecasting"))+
   geom_ribbon(data = forecasting_estimate, 
               aes(ymin = LI, ymax = LS, col = "Forecasting", fill = "Forecasting"), 
               alpha = 0.2,
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = data_by_week, 
             aes(date_onset, y = n, col = 'Observed'))+
   geom_line(data = data_one_year_after, 
@@ -371,13 +371,13 @@ nowcasting_estimate |>
   geom_line()+
   geom_ribbon(aes(ymin = LI, ymax = LS, col = "Nowcasting", fill = "Nowcasting"), 
               alpha = 0.2, 
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = forecasting_estimate, 
             aes(x = dt_event, y = Median, col = "Forecasting"))+
   geom_ribbon(data = forecasting_estimate, 
               aes(ymin = LI, ymax = LS, col = "Forecasting", fill = "Forecasting"), 
               alpha = 0.2,
-              show.legend = F)+
+              show.legend = FALSE)+
   geom_line(data = data_by_week, 
             aes(date_onset, y = n, col = 'Observed'))+
   geom_line(data = data_one_year_after, 

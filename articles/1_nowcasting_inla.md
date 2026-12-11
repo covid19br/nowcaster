@@ -77,12 +77,12 @@ head(nowcasting_bh_no_age$total)
     #> # A tibble: 6 × 7
     #>    Time dt_event   Median    LI    LS   LIb   LSb
     #>   <int> <date>      <dbl> <dbl> <dbl> <dbl> <dbl>
-    #> 1    17 2021-12-19   625   621   632    623  627 
-    #> 2    18 2021-12-26   695   687   707    692  698 
-    #> 3    19 2022-01-02   812   801   829    807  817 
-    #> 4    20 2022-01-09   887   871   909    881  893 
-    #> 5    21 2022-01-16   819   799   845    811  826.
-    #> 6    22 2022-01-23   632.  611.  661.   623  641
+    #> 1    17 2021-12-19    625  621   632    623   627
+    #> 2    18 2021-12-26    695  687   706    691   699
+    #> 3    19 2022-01-02    811  801.  828    807   817
+    #> 4    20 2022-01-09    886  871.  907    880   893
+    #> 5    21 2022-01-16    818  800   844.   811   826
+    #> 6    22 2022-01-23    630  609   658    622   639
 
 The above calling will return only the nowcasting estimate and its
 credible intervals (CI) for two different credibility levels, `LIb` and
@@ -100,7 +100,7 @@ list, the summarized data by week.
 nowcasting_bh_no_age <- nowcasting_inla(dataset = sragBH, 
                                         date_onset = DT_SIN_PRI, 
                                         date_report = DT_DIGITA, 
-                                        data.by.week = T)
+                                        data.by.week = TRUE)
 head(nowcasting_bh_no_age$data)
 ```
 
@@ -167,7 +167,7 @@ library(ggplot2)
 data_by_week <- nowcasting_bh_no_age$data |> 
   dplyr::group_by(dt_event) |> 
   dplyr::reframe(
-    observed = sum(Y, na.rm = T)
+    observed = sum(Y, na.rm = TRUE)
   ) |>
   dplyr::filter(dt_event >= max(dt_event)-270)
 
@@ -176,7 +176,7 @@ nowcasting_bh_no_age$total |>
   ggplot(aes(x = dt_event, y = Median, col = 'Nowcasting')) +
   geom_line(data = data_by_week, 
             aes(x = dt_event, y = observed, col = 'Observed'))+
-  geom_ribbon(aes(ymin = LI, ymax = LS, col = NA), alpha = 0.2, show.legend = F)+
+  geom_ribbon(aes(ymin = LI, ymax = LS, col = NA), alpha = 0.2, show.legend = FALSE)+
   geom_line()+
   theme_bw()+
   theme(legend.position = "bottom", axis.text.x = element_text(angle = 90)) +
@@ -242,7 +242,7 @@ function has the following form:
 
 nowcasting_bh_age <- nowcasting_inla(dataset = sragBH, 
                                      bins_age = "10 years",
-                                     data.by.week = T, 
+                                     data.by.week = TRUE, 
                                      date_onset = DT_SIN_PRI, 
                                      date_report = DT_DIGITA,
                                      age_col = Idade)
@@ -260,7 +260,7 @@ library(ggplot2)
 dados_by_week <- nowcasting_bh_age$data |> 
   dplyr::group_by(dt_event) |> 
   dplyr::reframe(
-    observed = sum(Y, na.rm = T)
+    observed = sum(Y, na.rm = TRUE)
   ) |>
   dplyr::filter(dt_event >= max(dt_event)-270)
 
@@ -274,7 +274,7 @@ nowcasting_bh_age$total |>
                 col = "Observed"))+
   geom_ribbon(aes(x = dt_event, y = Median,
                   ymin = LI, ymax = LS), 
-              alpha = 0.2, show.legend = F)+
+              alpha = 0.2, show.legend = FALSE)+
   theme_bw()+
   theme(legend.position = "bottom", axis.text.x = element_text(angle = 90))+
   scale_color_manual(values = c('grey50', 'black'), name = '')+
@@ -302,7 +302,7 @@ ggplot()+
               aes(x = dt_event, y = Median,
                   ymin = LI, ymax = LS,
                   fill = "Nowcasting - Non-structured"), 
-              alpha = 0.5, show.legend = F)+
+              alpha = 0.5, show.legend = FALSE)+
   geom_line(data = nowcasting_bh_age$total |> 
               filter(dt_event >= (max(dt_event)-270)),
             aes(x = dt_event, y = Median, 
@@ -312,7 +312,7 @@ ggplot()+
               aes(x = dt_event, y = Median,
                   ymin = LI, ymax = LS,
                   fill = "Nowcasting - Structured"), 
-              alpha = 0.5, show.legend = F)+
+              alpha = 0.5, show.legend = FALSE)+
   theme_bw()+
   theme(legend.position = "bottom", 
         axis.text.x = element_text(angle = 90))+

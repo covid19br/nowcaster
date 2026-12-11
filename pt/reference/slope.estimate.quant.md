@@ -51,10 +51,6 @@ if (requireNamespace("lme4", quietly = TRUE)) {
                          trajectories = TRUE)
   slope.estimate.quant(trajectories = now$trajectories)
 }
-#> Warning: Using default, trimming out 0 days of data
-#> Joining with `by = join_by(date_onset)`
-#> Joining with `by = join_by(date_onset, delay, Time)`
-#> Warning: Using max. date in 'trajectories' as 'end.week'
 #> [1] -0.5
 # }
 ```

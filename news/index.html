@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nowcaster</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,11 +51,36 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="nowcaster-development-version">nowcaster (development version)<a class="anchor" aria-label="anchor" href="#nowcaster-development-version"></a></h2>
-<ul><li>Model-fitting functions are now named after the workhorse function that uses them: <code><a href="../reference/nowcaster-deprecated.html">nowcasting_no_age()</a></code> is now <code><a href="../reference/nowcasting_no_age_inla.html">nowcasting_no_age_inla()</a></code> and <code><a href="../reference/nowcaster-deprecated.html">nowcasting_age()</a></code> is now <code><a href="../reference/nowcasting_age_inla.html">nowcasting_age_inla()</a></code>, matching <code><a href="../reference/nowcasting_no_age_mgcv.html">nowcasting_no_age_mgcv()</a></code> and <code><a href="../reference/nowcasting_age_mgcv.html">nowcasting_age_mgcv()</a></code>. The old names still work but are deprecated. Functions shared by both workhorse functions (<code><a href="../reference/nowcasting.summary.html">nowcasting.summary()</a></code>, <code><a href="../reference/slope.estimate.quant.html">slope.estimate.quant()</a></code>) keep names without suffix.</li>
+<h2 class="pkg-version" data-toc-text="1.1.0" id="nowcaster-110">nowcaster 1.1.0<a class="anchor" aria-label="anchor" href="#nowcaster-110"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h3>
+<ul><li>
+<code>trim.data</code> now works in <code><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv()</a></code> and <code><a href="../reference/nowcasting_inla.html">nowcasting_inla()</a></code>: any value above 0 used to stop with “Can’t extract columns past the end”. It was also silently reset to 0 when <code>silent = TRUE</code>.</li>
+<li>
+<code><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv()</a></code> now works with <code>Dmax</code> below 9 (it used to fail inside <code>mgcv</code>): the smooths use 10 basis functions as before, or fewer when the data have fewer distinct weeks or delays. Too short windows give an informative error.</li>
+<li>Age classes now have readable labels, e.g. “0-9”, …, “90+” for <code>bins_age = "10 years"</code>, instead of 1, 2, … (<code>fx_etaria</code>). The class number is still in <code>fx_etaria.num</code>. Estimates are unchanged.</li>
+<li>
+<code><a href="../reference/nowcasting_inla.html">nowcasting_inla()</a></code> with <code>age_col</code>, <code>zero_inflated = TRUE</code> and <code>trajectories = TRUE</code> silently fitted the model without zero inflation. The zero-inflated model is now used whenever <code>zero_inflated = TRUE</code>.</li>
+<li>
+<code>stringr</code> is no longer needed: numeric <code>bins_age</code> used to require it although it was only a suggested package.</li>
+<li>The warning “Using default, trimming out 0 days of data” is gone. A message now reports trimming only when data is trimmed, in weeks. Age classes are reported in one message instead of a warning.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="improvements-1-1-0">Improvements<a class="anchor" aria-label="anchor" href="#improvements-1-1-0"></a></h3>
+<ul><li>Quieter output. <code><a href="../reference/nowcasting_inla.html">nowcasting_inla()</a></code> no longer prints a warning or message for every argument left at its default (six warnings on a default call), and neither function prints “Joining with <code>by = ...</code>”. <code><a href="../reference/slope.estimate.quant.html">slope.estimate.quant()</a></code> no longer warns when <code>end.week</code> is left at its default. The remaining messages report choices made for the user: the age classes used, and how many weeks were trimmed. Set <code>silent = TRUE</code> to turn them off; <code>silent</code> is no longer deprecated.</li>
+<li>
+<code><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv()</a></code> checks its inputs again (missing data set or columns, <code>K &lt; 0</code>, unknown <code>method.group.gam</code>), with the same messages as <code><a href="../reference/nowcasting_inla.html">nowcasting_inla()</a></code>.</li>
+<li>
+<code><a href="../reference/slope.estimate.quant.html">slope.estimate.quant()</a></code> gives an informative error when ‘lme4’ is missing.</li>
+<li>
+<code><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv()</a></code> gains an argument <code>fit</code> to choose how the GAM is fitted: <code>"gam"</code> (default, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam()</a></code> as before), <code>"bam"</code> (<code><a href="https://rdrr.io/pkg/mgcv/man/bam.html" class="external-link">mgcv::bam()</a></code>, about 7 times faster on the age-structured example with nowcasts within about 1%) or <code>"bam_discrete"</code> (<code>mgcv::bam(discrete = TRUE)</code>, over 40 times faster; with <code>method.group.gam = "fs"</code> the most recent weeks can differ more). The same argument is available in <code><a href="../reference/nowcasting_no_age_mgcv.html">nowcasting_no_age_mgcv()</a></code> and <code><a href="../reference/nowcasting_age_mgcv.html">nowcasting_age_mgcv()</a></code>.</li>
+<li>
+<code><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv()</a></code> and <code><a href="../reference/nowcasting_inla.html">nowcasting_inla()</a></code> are much faster at building the predictive trajectories: the 1,000 sampled delay triangles are now aggregated at once, as a matrix, instead of one at a time. On the <code>sragBH</code> example, <code><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv()</a></code> went from about 13 seconds to under 1 second. Results are identical for the same random seed. For the age-structured model the run time is now dominated by the model fit itself.</li>
+<li>Model-fitting functions are now named after the workhorse function that uses them: <code><a href="../reference/nowcaster-deprecated.html">nowcasting_no_age()</a></code> is now <code><a href="../reference/nowcasting_no_age_inla.html">nowcasting_no_age_inla()</a></code> and <code><a href="../reference/nowcaster-deprecated.html">nowcasting_age()</a></code> is now <code><a href="../reference/nowcasting_age_inla.html">nowcasting_age_inla()</a></code>, matching <code><a href="../reference/nowcasting_no_age_mgcv.html">nowcasting_no_age_mgcv()</a></code> and <code><a href="../reference/nowcasting_age_mgcv.html">nowcasting_age_mgcv()</a></code>. The old names still work but are deprecated. Functions shared by both workhorse functions (<code><a href="../reference/nowcasting.summary.html">nowcasting.summary()</a></code>, <code><a href="../reference/slope.estimate.quant.html">slope.estimate.quant()</a></code>) keep names without suffix.</li>
 <li>The ‘INLA’ functions now stop with an informative message when ‘INLA’ is not installed.</li>
 <li>New article comparing <code><a href="../reference/nowcasting_inla.html">nowcasting_inla()</a></code> and <code><a href="../reference/nowcasting_mgcv.html">nowcasting_mgcv()</a></code> on the same examples, and a Portuguese version of the website.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.1" id="nowcaster-101">nowcaster 1.0.1<a class="anchor" aria-label="anchor" href="#nowcaster-101"></a></h2><p class="text-muted">CRAN release: 2026-11-13</p>
 <p>First release on CRAN.</p>

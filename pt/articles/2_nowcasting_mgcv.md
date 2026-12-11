@@ -183,33 +183,82 @@ head(now_age$age)
     #> # A tibble: 6 × 9
     #>    Time dt_event   fx_etaria fx_etaria.num Median    LI    LS   LIb   LSb
     #>   <int> <date>     <fct>             <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl>
-    #> 1    17 2021-12-19 1                     1    123   122   126   122   124
-    #> 2    17 2021-12-19 2                     2     15    15    17    15    15
-    #> 3    17 2021-12-19 3                     3     20    20    22    20    20
-    #> 4    17 2021-12-19 4                     4     30    30    31    30    30
-    #> 5    17 2021-12-19 5                     5     29    29    31    29    30
-    #> 6    17 2021-12-19 6                     6     68    68    70    68    68
+    #> 1    17 2021-12-19 0-9                   1    123   122   126   122   124
+    #> 2    17 2021-12-19 10-19                 2     15    15    17    15    15
+    #> 3    17 2021-12-19 20-29                 3     20    20    22    20    20
+    #> 4    17 2021-12-19 30-39                 4     30    30    31    30    30
+    #> 5    17 2021-12-19 40-49                 5     29    29    31    29    30
+    #> 6    17 2021-12-19 50-59                 6     68    68    70    68    68
 
 O elemento `age` traz a estimativa para cada classe etária, enquanto
-`total` soma as trajetórias sobre as classes etárias. As classes são
-numeradas em ordem crescente de idade; com `bins_age = "10 years"`, a
-classe 1 é de 0 a 9 anos e a classe 10 é de 90 anos ou mais:
+`total` soma as trajetórias sobre as classes etárias. A coluna
+`fx_etaria` traz a classe etária (aqui de “0-9” a “90+”) e
+`fx_etaria.num` o seu número, em ordem crescente de idade:
 
 ``` r
 
-age_labels <- c(paste0(seq(0, 80, 10), "-", seq(9, 89, 10)), "90+")
-
 now_age$age |>
-  mutate(age_class = factor(age_labels[fx_etaria.num], levels = age_labels)) |>
   ggplot(aes(x = dt_event, y = Median)) +
   geom_ribbon(aes(ymin = LI, ymax = LS), fill = "grey70", alpha = 0.6) +
   geom_line() +
-  facet_wrap(~age_class, scales = "free_y") +
+  facet_wrap(~fx_etaria, scales = "free_y") +
   labs(x = "Semana de início dos sintomas", y = "Número de casos") +
   theme_bw()
 ```
 
 ![](2_nowcasting_mgcv_files/figure-html/age-plot-1.png)
+
+## Ajustes mais rápidos com `bam()`
+
+O modelo estruturado tem muito mais termos suaves, e a
+[`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) pode levar quase
+um minuto com estes dados. O argumento `fit` escolhe como o modelo é
+ajustado:
+
+- `"gam"` (padrão):
+  [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html), como acima.
+- `"bam"`: [`mgcv::bam()`](https://rdrr.io/pkg/mgcv/man/bam.html), feita
+  para grandes conjuntos de dados. Foi cerca de 7 vezes mais rápida
+  aqui, com nowcasts a cerca de 1% dos de `"gam"`.
+- `"bam_discrete"`: `mgcv::bam(discrete = TRUE)`, que também discretiza
+  as covariáveis. Foi mais de 40 vezes mais rápida, mas com a suavização
+  por fator (`method.group.gam = "fs"`) as estimativas das semanas mais
+  recentes ficaram até cerca de 8% abaixo das de `"gam"`, ainda dentro
+  dos seus intervalos de 95%.
+
+``` r
+
+now_age_bam <- nowcasting_mgcv(dataset = sragBH,
+                               date_onset = DT_SIN_PRI,
+                               date_report = DT_DIGITA,
+                               age_col = Idade,
+                               bins_age = "10 years",
+                               fit = "bam")
+
+now_age_bam_discrete <- nowcasting_mgcv(dataset = sragBH,
+                                        date_onset = DT_SIN_PRI,
+                                        date_report = DT_DIGITA,
+                                        age_col = Idade,
+                                        bins_age = "10 years",
+                                        fit = "bam_discrete")
+
+tibble(dt_event = now_age$total$dt_event,
+       gam = now_age$total$Median,
+       bam = now_age_bam$total$Median,
+       bam_discrete = now_age_bam_discrete$total$Median) |>
+  tail(4)
+```
+
+    #> # A tibble: 4 × 4
+    #>   dt_event     gam   bam bam_discrete
+    #>   <date>     <dbl> <dbl>        <dbl>
+    #> 1 2022-03-06   343   343          341
+    #> 2 2022-03-13   313   313          307
+    #> 3 2022-03-20   302   303          289
+    #> 4 2022-03-27   264   265          241
+
+Os três ajustes concordam nas semanas anteriores e diferem mais nas
+últimas, onde o nowcasting depende mais do modelo.
 
 ## Previsão
 
@@ -234,10 +283,10 @@ tail(now_forecast$total, 4)
     #> # A tibble: 4 × 7
     #>    Time dt_event   Median    LI    LS   LIb   LSb
     #>   <int> <date>      <dbl> <dbl> <dbl> <dbl> <dbl>
-    #> 1    25 2020-06-14  1104.  788. 1602.  988. 1247 
-    #> 2    26 2020-06-21  1096.  562. 2256   856  1404.
-    #> 3    27 2020-06-28  1194.  418. 3350.  839  1743.
-    #> 4    28 2020-07-05  1293   314. 5517.  774. 2148
+    #> 1    25 2020-06-14  1114   802. 1609.  980. 1257.
+    #> 2    26 2020-06-21  1100.  520  2270.  852. 1422.
+    #> 3    27 2020-06-28  1200.  401. 3559.  814. 1777.
+    #> 4    28 2020-07-05  1317   331. 5485.  791. 2152
 
 Como o conjunto de dados contém todos os casos notificados até 2022,
 podemos comparar a estimativa com o que foi observado depois:
@@ -294,15 +343,14 @@ head(now_traj$trajectories)
 ```
 
     #> # A tibble: 6 × 4
-    #> # Groups:   Time, dt_event [6]
     #>   sample  Time dt_event       Y
     #>   <chr>  <int> <date>     <dbl>
-    #> 1 1         12 2020-03-15   349
+    #> 1 1         12 2020-03-15   340
     #> 2 1         13 2020-03-22   351
-    #> 3 1         14 2020-03-29   298
-    #> 4 1         15 2020-04-05   267
-    #> 5 1         16 2020-04-12   278
-    #> 6 1         17 2020-04-19   303
+    #> 3 1         14 2020-03-29   297
+    #> 4 1         15 2020-04-05   254
+    #> 5 1         16 2020-04-12   277
+    #> 6 1         17 2020-04-19   295
 
 ``` r
 
